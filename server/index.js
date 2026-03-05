@@ -18,12 +18,60 @@ const quotes = [
   { id: 10, author: 'Leonardo da Vinci', topic: 'art', text: 'Simplicity is the ultimate sophistication.' },
 ];
 
-// TODO: Define middleware here
+
+const pathToFrontend = path.join(__dirname, '../frontend');
+
+const serveStatic = express.static(pathToFrontend);
+
+app.use(serveStatic);
+
 
 // 1. logRoutes — logs the HTTP method, URL, and timestamp for every request, then calls next()
 
+const logRoutes = (req, res, next) => {
+  const time = new Date().toLocaleString();
+  console.log(`${req.method}: ${req.originalUrl} - ${time}`);
+  next(); 
+};
+
+app.use(logRoutes);
+
+// Other endpoints and controllers
+
+const serveQuotes = (req, res, next) => {
+  const { topic } = req.query
+  if(!topic) {
+    res.send(quotes)
+  }
+  res.send(quotes.filter(quote => quote.topic === topic))
+}
+
+const findQuote = (req, res, next) => {
+  const { id } = req.params
+
+  const quote = quotes.find(quote => quote.id === Number(id))
+
+  if(!quote) {
+    res.status(404).send({ message: "User not found" });
+    return;
+  }
+  res.send(quote)
+}
+
+const serve404 = (req, res, next) => {
+  res.status(404).send({ error: `Not found: ${req.originalUrl}` });
+}
+
+
+app.get('/api/quotes', serveQuotes)
+app.get('/api/quotes/:id', findQuote)
+app.use(serve404)
+
+
 // 2. express.static() — generates middleware that serves files from the frontend/ folder
 //    Use path.join(__dirname, '../frontend') to construct the absolute path
+
+
 
 // TODO: Register middleware with app.use() before the controllers
 
