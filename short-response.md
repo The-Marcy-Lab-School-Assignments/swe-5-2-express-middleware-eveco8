@@ -12,7 +12,7 @@ Express is described as a framework that "wraps" `node:http`. What does that mea
 
 **Your answer here**:
 
----
+By "wraps", it means that express takes the capabilities of `node:http` and shortens it so that it is quicker and more readable. For instance, you would handel a `GET /api/users` request in `node:http` by manually matching routes with `if/else` statements, setting the header on every response, calling `res.end()`. on every code path and parsing query strings manually. However, you can achieve this same outcome using Express which will automatically handel all of that boilerplate from `node:http`.
 
 ## Question 2: Endpoints, Controllers, and Middleware
 
@@ -20,7 +20,7 @@ What are **controllers** and **middleware** in Express? What are each responsibl
 
 **Your answer here**:
 
----
+In Express, **Controllers** are callback functions that are invoked when a matching request arrives. It will read the request and send the response. **Middleware** is a function that runs between receiving a request and sending a response. When a request comes in, it ill pass through middleware first which handles things like inspecting, modifying, and processing the request/response before passing it along to the controller. The controller then takes over and runs the specific code for that route.
 
 ## Question 3: Query Strings and Route Parameters
 
